@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { Button } from '#shadcn/button/index.ts';
 	import ResultList from './ResultList.svelte';
-	import type { FormattedArret } from '#core/dto/ginko/index.ts';
-	import ChildrenDrawer from './ChildrenDrawer.svelte';
-	import GroupContent from './GroupContent.svelte';
 	import ResultCount from './ResultCount.svelte';
+	import GroupContent from './GroupContent.svelte';
 	import SearchBar from '#lib/ui/SearchBar.svelte';
-	import { KindOfStop, kindOfStop } from '#core/helper/ginko/stops.ts';
+	import { Button } from '#shadcn/button/index.ts';
+	import ChildrenDrawer from './ChildrenDrawer.svelte';
+	import type { FormattedArret } from '#core/dto/ginko/index.ts';
+	import { filterArretsByName, normalize } from '#core/helper/ginko/stops.ts';
 	import { BusFront, CircleAlert, CircleDotDashed, TextCursorInput } from '@lucide/svelte';
 
 	interface Props {
@@ -28,37 +28,7 @@
 		drawerOpen = true;
 	}
 
-	let results = $derived.by(() => {
-		const terms = normalize(queryInput) // Remove diacritics and normalize special characters
-			.split(/\s+/) // Split on spaces to get individual search terms instead of one long string
-			.filter(Boolean); // Remove empty strings
-
-		if (terms.length === 0) return []; // No search terms, return empty array
-
-		// Filter and sort
-		return data.arrets
-			.filter((a) => {
-				const haystack = normalize(a.nom);
-				return terms.every((t) => haystack.includes(t)); // Match all search terms
-			})
-			.sort(
-				(a, b) =>
-					a.nom.localeCompare(b.nom, 'fr', { numeric: true }) ||
-					// If station name is the same: put trams first
-					Number(kindOfStop(b) === KindOfStop.Tram) - Number(kindOfStop(a) === KindOfStop.Tram)
-			);
-	});
-
-	// Transform [à, é, è, etc.] to [a, e, e, etc.]
-	// TODO: Move to helper file
-	function normalize(search: string) {
-		return search
-			.normalize('NFD') // Separate diacritics from letters
-			.replace(/\p{Diacritic}/gu, '') // Remove diacritics
-			.replace(/œ/g, 'oe')
-			.replace(/æ/g, 'ae')
-			.toLowerCase();
-	}
+	let results = $derived.by(() => filterArretsByName(data.arrets, queryInput));
 </script>
 
 <svelte:head>
