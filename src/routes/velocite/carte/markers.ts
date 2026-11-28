@@ -4,11 +4,12 @@ import { VelociteSortField } from '#core/enum/VelociteSortField.ts';
 import { StationColorStatus, getStationColorStatus } from '../shared/core/sort-config';
 import { countFilters, numberFilters, statusFilters } from './filters';
 import { getAlertState, getDisplayedFilter } from './alternation';
-import { buildStationPopup } from './popup';
+import { buildStationPopup, buildStationTooltip } from './popup';
 import type { DivIcon, LayerGroup, Marker } from 'leaflet';
 import { goto } from '$app/navigation';
 
 const enableMarkerPopup = true; // TODO: Bind to localStorage
+const enableDetailedTooltip = false; // TODO: Bind to localStorage
 
 type CountFilter = (typeof countFilters)[number];
 type NumberFilter = (typeof numberFilters)[number];
@@ -212,13 +213,19 @@ export function renderStationMarkers(
 
 	for (const station of stations) {
 		const displayedFilter = getDisplayedFilter(station, selectedFilter, blink);
-		const marker = leaflet
-			.marker([station.position.latitude, station.position.longitude], {
-				icon: createStationIcon(leaflet, station, displayedFilter, isCompact, compactSize),
-				keyboard: false
-			})
-			.bindTooltip(station.formattedName, { direction: 'top', offset: tooltipOffset });
+		const marker = leaflet.marker([station.position.latitude, station.position.longitude], {
+			icon: createStationIcon(leaflet, station, displayedFilter, isCompact, compactSize),
+			keyboard: false
+		});
 
+		// On hover (display simple or detailed tooltip)
+		if (enableDetailedTooltip) {
+			marker.bindTooltip(buildStationTooltip(station), { direction: 'top', offset: tooltipOffset });
+		} else {
+			marker.bindTooltip(station.formattedName, { direction: 'top', offset: tooltipOffset });
+		}
+
+		// On click (display popup or open detailed page)
 		if (enableMarkerPopup) {
 			marker.bindPopup(
 				buildStationPopup(station, resolve('/velocite/stations/[id]', { id: `${station.number}` })),

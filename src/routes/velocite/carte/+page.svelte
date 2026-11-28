@@ -275,15 +275,27 @@
 		}
 
 		.leaflet-popup-content-wrapper,
-		.leaflet-popup-tip {
+		.leaflet-popup-tip,
+		.leaflet-tooltip:has(.velocite-popup) {
 			background: var(--background);
 			color: var(--text-foreground);
 		}
+		.leaflet-tooltip:has(.velocite-popup) .leaflet-tooltip-top::before {
+			border-top-color: var(--background);
+		}
 
 		.leaflet-tooltip {
+			border: none;
+		}
+
+		.leaflet-tooltip:has(.velocite-popup) {
+			border-radius: 1rem;
+			padding: 1rem 1.5rem;
+		}
+
+		.leaflet-tooltip:not(:has(.velocite-popup)) {
 			border-radius: 0.5rem;
 			padding-inline: 0.65rem;
-			border: none;
 		}
 
 		.leaflet-pane {

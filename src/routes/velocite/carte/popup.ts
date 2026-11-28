@@ -28,7 +28,7 @@ function popupRow(kind: keyof typeof POPUP_ICONS, label: string, value: number):
 	</div>`;
 }
 
-export function buildStationPopup(station: FormattedStation, href: string): HTMLElement {
+function stationTemplate(station: FormattedStation): HTMLElement {
 	const { availabilities } = station.totalStands;
 	const container = document.createElement('div');
 	container.className = 'velocite-popup';
@@ -36,14 +36,27 @@ export function buildStationPopup(station: FormattedStation, href: string): HTML
 		<h3 class="velocite-popup__title">${escapeHtml(station.formattedName)}</h3>
 		${popupRow('mechanical', 'Vélos mécaniques', availabilities.mechanicalBikes)}
 		${popupRow('electrical', 'Vélos électriques', availabilities.electricalBikes)}
-		${popupRow('stands', 'Places disponibles', availabilities.stands)}
+		${popupRow('stands', 'Places disponibles', availabilities.stands)}`;
+
+	return container;
+}
+
+export function buildStationPopup(station: FormattedStation, href: string): HTMLElement {
+	const template = stationTemplate(station);
+
+	// Append the link to open the station to the popup content
+	template.innerHTML += `
 		<a class="velocite-popup__link" href="${escapeHtml(href)}">Ouvrir la station</a>`;
 
 	// Client-side navigation instead of a full page load
-	container.querySelector('a')?.addEventListener('click', (event) => {
+	template.querySelector('a')?.addEventListener('click', (event) => {
 		event.preventDefault();
 		void goto(href);
 	});
 
-	return container;
+	return template;
+}
+
+export function buildStationTooltip(station: FormattedStation): HTMLElement {
+	return stationTemplate(station);
 }
