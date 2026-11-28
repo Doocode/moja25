@@ -35,7 +35,6 @@ export const load: PageServerLoad = async ({ params }) => {
 	return {
 		message,
 		lignes,
-		arrets: GROUP_STATIONS ? groupArrets(arrets) : arrets,
-		groupStations: GROUP_STATIONS
+		arrets: GROUP_STATIONS ? groupArrets(arrets) : arrets
 	};
 };

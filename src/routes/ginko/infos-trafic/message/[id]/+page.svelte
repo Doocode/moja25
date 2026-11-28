@@ -12,7 +12,6 @@
 			message: Message;
 			lignes: Ligne[];
 			arrets: Arret[];
-			groupStations: boolean;
 		};
 	}
 
@@ -21,7 +20,6 @@
 	let message = $derived(data.message);
 	let lignes = $derived(data.lignes);
 	let arrets = $derived(data.arrets);
-	let groupStations = $derived(data.groupStations);
 	let hasAside = $derived(lignes.length > 0 || arrets.length > 0);
 </script>
 
@@ -54,7 +52,7 @@
 				{/if}
 
 				{#if arrets.length > 0}
-					<AffectedStops {arrets} groupDuplicate={groupStations} />
+					<AffectedStops {arrets} />
 				{/if}
 			</aside>
 		{/if}
