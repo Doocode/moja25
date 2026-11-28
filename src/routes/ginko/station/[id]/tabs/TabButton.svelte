@@ -13,12 +13,12 @@
 
 <Tabs.Trigger
 	{value}
-	class="flex-1 flex-col gap-2 rounded-3xl border-none p-2 data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:shadow-none dark:data-active:bg-transparent"
+	class="flex-col gap-2 rounded-3xl border-none p-2 data-active:bg-transparent group-data-[variant=default]/tabs-list:data-active:shadow-none dark:data-active:bg-transparent"
 >
-	<div class="icon-tile rounded-xl border border-ring bg-muted/50 p-4">
+	<div class="icon-tile m-auto rounded-xl border border-ring bg-muted/50 p-4">
 		{#if icon !== null}
 			{@const Icon = icon}
-			<Icon class="size-10" />
+			<Icon class="size-6 lg:size-10" />
 		{/if}
 	</div>
 	<span class="w-18 overflow-hidden text-center text-xs text-ellipsis whitespace-nowrap"

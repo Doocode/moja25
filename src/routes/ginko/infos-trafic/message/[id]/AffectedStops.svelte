@@ -1,5 +1,5 @@
 <script lang="ts">
-	//import { resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { MapPin } from '@lucide/svelte';
 	import Section from './Section.svelte';
 	import type { Arret } from '#core/dto/ginko/index.ts';
@@ -12,11 +12,16 @@
 </script>
 
 <Section title="Arrêts concernés" icon={MapPin}>
-	<ul class="flex flex-wrap gap-1">
+	<ul class="flex flex-wrap gap-0.75">
 		{#each arrets as arret (arret.id)}
-			<li class="inline-flex items-center gap-1 rounded-full border px-3 py-1 text-sm">
-				<MapPin class="size-3.5" />
-				{arret.nom}
+			<li>
+				<a
+					class="inline-flex items-center gap-1 rounded-md border px-2.25 py-1.5 text-sm hover:border-input hover:bg-secondary active:bg-primary active:text-primary-foreground"
+					href={resolve(`/ginko/station/[id]?nom=${arret.nom}`, { id: arret.id })}
+				>
+					<MapPin class="size-4" />
+					{arret.nom}
+				</a>
 			</li>
 		{/each}
 	</ul>
