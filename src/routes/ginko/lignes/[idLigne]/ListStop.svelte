@@ -18,6 +18,7 @@
 		{ nom: 'Temis' },
 		{ nom: 'République' },
 		{ nom: 'Orchamps' },
+		{ nom: 'Brulard' },
 		{ nom: 'Micropolis' },
 		{ nom: 'Hauts du Chazal' }
 	];
