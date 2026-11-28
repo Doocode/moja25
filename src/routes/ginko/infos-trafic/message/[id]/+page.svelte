@@ -31,13 +31,13 @@
 
 <NavBar />
 
-<header class="mx-auto grid max-w-2xl justify-items-center gap-3 py-6 text-center">
+<header class="mx-auto -mt-12 grid max-w-2xl justify-items-center gap-3 px-4 py-6 text-center">
 	<Etat etat={message.etat} />
 	<h1 class="text-2xl font-black">{@html message.titre}</h1>
 </header>
 
 <main
-	class="container m-auto grid gap-6 p-4"
+	class="container m-auto grid gap-6 p-4 pb-22"
 	class:max-w-2xl={!hasAside}
 	class:max-w-6xl={hasAside}
 >

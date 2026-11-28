@@ -19,7 +19,7 @@
 	<title>Infos trafic</title>
 </svelte:head>
 
-<main class="mx-auto max-w-260 pb-20 sm:pb-10">
+<main class="mx-auto max-w-260 pb-22 sm:pb-10">
 	<Header />
 
 	<div class="grid items-start gap-8 md:grid-cols-[1fr_300px]">

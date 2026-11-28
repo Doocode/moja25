@@ -25,8 +25,8 @@
 
 <NavBar idLigne={ligne.id} />
 
-<main class="container mx-auto grid max-w-225 gap-6 p-4 sm:-mt-12">
-	<header class="flex flex-col items-center justify-center gap-3 text-center">
+<main class="container mx-auto -mt-8 grid max-w-225 p-4 pb-22 sm:-mt-12">
+	<header class="mb-8 flex flex-col items-center justify-center gap-3 text-center">
 		<BadgeLigne {ligne} class="min-w-22 rounded-lg px-4 py-2 text-5xl" />
 		<h1 class="text-2xl font-light text-balance">
 			<strong class="font-black">Infos trafic</strong> de la ligne {ligne.numLignePublic}

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
+	import { Button } from '#shadcn/button/index.ts';
 	import { ArrowLeft } from '@lucide/svelte';
 	import { resolve } from '$app/paths';
 
@@ -24,12 +25,8 @@
 </script>
 
 <div class="relative container mx-auto flex max-w-6xl items-center justify-between md:mt-6">
-	<a
-		href={fallbackHref}
-		onclick={goBack}
-		class="inline-flex items-center gap-2 px-4 py-4 text-sm text-muted-foreground hover:text-foreground hover:underline"
-	>
+	<Button variant="ghost" href={fallbackHref} onclick={goBack} class="h-auto p-3">
 		<ArrowLeft class="size-5" />
-		Retour
-	</a>
+		<span class="sr-only sm:not-sr-only"> Retour </span>
+	</Button>
 </div>

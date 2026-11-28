@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { afterNavigate, goto } from '$app/navigation';
-	import { ArrowLeft } from '@lucide/svelte';
+	import { ArrowLeft, Route } from '@lucide/svelte';
+	import { Button } from '#shadcn/button/index.ts';
 	import { resolve } from '$app/paths';
 
 	interface Props {
@@ -30,19 +31,19 @@
 </script>
 
 <div class="relative container mx-auto flex max-w-225 items-center justify-between md:mt-6">
-	<a
-		href={fallbackHref}
-		onclick={goBack}
-		class="inline-flex items-center gap-2 px-4 py-4 text-sm text-muted-foreground hover:text-foreground hover:underline"
-	>
+	<Button variant="ghost" href={fallbackHref} onclick={goBack} class="h-auto p-3">
 		<ArrowLeft class="size-5" />
-		Retour
-	</a>
+		<span class="sr-only sm:not-sr-only">
+			Retour
+			<span class="sr-only">vers la liste des infos trafic</span>
+		</span>
+	</Button>
 
-	<a
-		href={resolve('/ginko/lignes/[idLigne]', { idLigne })}
-		class="inline-flex items-center gap-2 px-4 py-4 text-sm text-muted-foreground hover:text-foreground hover:underline"
-	>
-		Details de la ligne
-	</a>
+	<Button variant="ghost" href={resolve('/ginko/lignes/[idLigne]', { idLigne })} class="h-auto p-3">
+		<span class="sr-only sm:not-sr-only">
+			Détails
+			<span class="sr-only">de la ligne</span>
+		</span>
+		<Route class="size-5" />
+	</Button>
 </div>
