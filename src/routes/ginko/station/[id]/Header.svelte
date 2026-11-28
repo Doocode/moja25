@@ -32,10 +32,10 @@
 </script>
 
 <header
-	class="bg-linear-to-b from-cyan-300 to-transparent p-4 pb-0 text-center sm:py-8 md:py-4 md:text-start dark:from-cyan-800"
+	class="bg-linear-to-b from-cyan-300 to-transparent p-4 pb-0 sm:py-8 md:py-4 md:text-start dark:from-cyan-800"
 >
 	<div class="container m-auto grid md:flex md:items-center md:justify-between md:gap-3 md:px-4">
-		<div class="flex flex-2 items-center justify-start gap-2 md:flex-col md:items-start">
+		<div class="flex flex-2 items-center justify-start gap-3">
 			<Button
 				variant="default"
 				size="icon"
@@ -48,7 +48,7 @@
 				<span class="sr-only">Liste des stations</span>
 			</Button>
 
-			<h1 class=" text-2xl font-black md:text-4xl">
+			<h1 class=" text-2xl leading-5.5 font-black md:text-4xl md:leading-7">
 				{#if arret.nomDecoupe}
 					<span class="block text-sm font-normal text-foreground/70">{arret.nomDecoupe.ville}</span>
 					<span class="block">{arret.nomDecoupe.station}</span>

@@ -36,12 +36,12 @@
 
 <li
 	class={{
-		'relative grid gap-2 rounded-xl border-b p-3 pb-2 md:static md:grid-cols-[1fr_250px] md:pb-3': true,
+		'relative grid gap-2 rounded-xl border-b p-3 pb-2 md:static md:grid-cols-[1fr_250px] md:p-1.5 md:pl-2.25': true,
 		'border-transparent bg-slate-300 ring-4 ring-primary dark:bg-slate-700': selected,
 		'border-slate-400/80 bg-slate-200 dark:border-slate-600 dark:bg-slate-800': !selected
 	}}
 >
-	<header class="flex items-center gap-3 md:relative">
+	<header class="flex items-center gap-2 md:relative">
 		<BadgeLigne
 			ligne={group.ligne}
 			class="shrink-0 py-1.5 md:rounded-md md:px-2.5 md:py-1 md:text-xl"
@@ -75,7 +75,7 @@
 
 	<ul
 		class={{
-			'grid items-start gap-2 text-center': true,
+			'grid items-start text-center': true,
 			'grid-cols-2': listePassages.length == 2,
 			'grid-cols-3': listePassages.length == 3,
 			'grid-cols-4': listePassages.length == 4,

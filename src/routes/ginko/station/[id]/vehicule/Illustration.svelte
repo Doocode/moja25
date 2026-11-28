@@ -22,7 +22,7 @@
 	<div
 		class={{
 			'-mx-4 mb-4 flex min-w-0 justify-end overflow-hidden px-4 md:-mx-10 md:px-10': true,
-			'xl:pointer-events-none xl:mr-0 xl:-ml-26 xl:mask-[linear-gradient(to_right,transparent,black_5rem)] xl:px-0':
+			'xl:pointer-events-none xl:mr-0 xl:ml-0 xl:mask-[linear-gradient(to_right,transparent,black_5rem)] xl:px-0':
 				extendedIllustration,
 			'border-b-3 border-slate-600 bg-linear-to-b from-transparent to-slate-300 dark:border-slate-500 dark:to-slate-700':
 				!extendedIllustration
