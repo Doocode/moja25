@@ -1,12 +1,5 @@
 import type { FormattedStation } from '#core/dto/jcdecaux/index.ts';
-
-// Normalize a string: remove accents and convert to lowercase
-function normalize(str: string): string {
-	return str
-		.normalize('NFD') // Normalize diacritics
-		.replace(/[\u0300-\u036f]/g, '') // Remove diacritics (accents, cedillas, umlauts…)
-		.toLowerCase();
-}
+import { normalize } from '#core/helper/strings.ts';
 
 // Filter stations whose name or address contains the query (case and accent insensitive)
 export function filterStations(stations: FormattedStation[], query: string): FormattedStation[] {

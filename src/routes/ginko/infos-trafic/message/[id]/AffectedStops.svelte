@@ -2,13 +2,14 @@
 	import Section from './Section.svelte';
 	import SearchBar from '#lib/ui/SearchBar.svelte';
 	import { Button } from '#shadcn/button/index.ts';
+	import { normalize } from '#core/helper/strings.ts';
 	import ResultList from '../../../recherche/ResultList.svelte';
 	import type { FormattedArret } from '#core/dto/ginko/index.ts';
 	import ResultCount from '../../../recherche/ResultCount.svelte';
+	import { filterArretsByName } from '#core/helper/ginko/stops.ts';
 	import GroupContent from '../../../recherche/GroupContent.svelte';
 	import ChildrenDrawer from '../../../recherche/ChildrenDrawer.svelte';
 	import { MapPin, CircleDotDashed, CircleAlert } from '@lucide/svelte';
-	import { filterArretsByName, normalize } from '#core/helper/ginko/stops.ts';
 
 	interface Props {
 		arrets: FormattedArret[];

@@ -1,9 +1,10 @@
 <script lang="ts">
 	import ViewMode from './ViewMode.svelte';
 	import { getTypologie } from './typologies';
-	import type { Ligne } from '#core/dto/ginko/index.ts';
 	import GroupLignes from './GroupLignes.svelte';
 	import SearchBar from '#lib/ui/SearchBar.svelte';
+	import { normalize } from '#core/helper/strings.ts';
+	import type { Ligne } from '#core/dto/ginko/index.ts';
 
 	interface Props {
 		data: {
@@ -16,12 +17,6 @@
 	let lignes = $derived(data.lignes);
 	let viewmode: 'grid' | 'list' = $state('grid');
 	let queryInput = $state('');
-
-	const normalize = (search: string) =>
-		search
-			.normalize('NFD')
-			.replace(/\p{Diacritic}/gu, '')
-			.toLowerCase();
 
 	let filteredLines = $derived.by(() => {
 		const terms = normalize(queryInput).split(/\s+/).filter(Boolean);

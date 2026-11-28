@@ -5,9 +5,10 @@
 	import GroupContent from './GroupContent.svelte';
 	import SearchBar from '#lib/ui/SearchBar.svelte';
 	import { Button } from '#shadcn/button/index.ts';
+	import { normalize } from '#core/helper/strings.ts';
 	import ChildrenDrawer from './ChildrenDrawer.svelte';
 	import type { FormattedArret } from '#core/dto/ginko/index.ts';
-	import { filterArretsByName, normalize } from '#core/helper/ginko/stops.ts';
+	import { filterArretsByName } from '#core/helper/ginko/stops.ts';
 	import { BusFront, CircleAlert, CircleDotDashed, TextCursorInput } from '@lucide/svelte';
 
 	interface Props {
