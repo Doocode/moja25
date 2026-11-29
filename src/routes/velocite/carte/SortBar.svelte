@@ -63,13 +63,13 @@
 	{/snippet}
 
 	<!-- Compact variant: with less buttons -->
-	<div class="flex justify-center gap-1 sm:hidden">
+	<div class="flex justify-center gap-1 min-[320px]:hidden">
 		{@render listOptions(QUICK_SORT_COMPACT)}
 		{@render lastOptionFrom(QUICK_SORT_COMPACT)}
 	</div>
 
 	<!-- Large variant: with more buttons -->
-	<div class="hidden justify-center gap-1 sm:flex">
+	<div class="hidden justify-center gap-1 min-[320px]:flex">
 		{@render listOptions(QUICK_SORT_LARGE)}
 		{@render lastOptionFrom(QUICK_SORT_LARGE)}
 	</div>

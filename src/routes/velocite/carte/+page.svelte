@@ -239,7 +239,7 @@
 >
 	<div
 		bind:this={mapElement}
-		class="z-0 h-[calc(100dvh-113px)] w-full overflow-hidden sm:h-[calc(100dvh-137px)]"
+		class="z-0 h-[calc(100dvh-72px)] w-full overflow-hidden sm:h-[calc(100dvh-134px)] md:h-[calc(100dvh-137px)]"
 	></div>
 
 	<div
