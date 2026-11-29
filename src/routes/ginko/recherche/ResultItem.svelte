@@ -28,12 +28,13 @@
 	<a
 		{href}
 		class={{
-			'flex min-w-0 flex-1 items-center gap-3 rounded-l-lg bg-slate-200 px-4 py-3 transition-colors dark:bg-slate-800': true,
+			'flex min-w-0 flex-1 gap-3 rounded-l-lg bg-slate-200 px-4 py-3 transition-colors dark:bg-slate-800': true,
 			'hover:bg-yellow-500/50!': isParent,
 			'hover:bg-sky-500/30!': !isParent && kind === KindOfStop.Tram,
 			'hover:bg-orange-500/30!': !isParent && kind === KindOfStop.Bus,
 			'rounded-r-lg': !onchildren || !isParent,
-			'bg-yellow-500/30! py-4': recommended
+			'items-start bg-yellow-500/30! py-4': recommended,
+			'items-center': !recommended
 		}}
 		data-sveltekit-preload-data="tap"
 	>
@@ -45,14 +46,23 @@
 			<BusFront class="size-5 shrink-0 text-orange-500 dark:text-orange-400" />
 		{/if}
 
-		<span
-			class={{
-				'flex-1': true,
-				'-my-1': arret.nomDecoupe?.ville && arret.nomDecoupe?.station
-			}}
-		>
-			<StopName {arret} />
-		</span>
+		<div class="flex-1">
+			<div
+				class={{
+					'leading-tight': arret.nomDecoupe?.ville && arret.nomDecoupe?.station,
+					'-my-1': !recommended,
+					'-mt-1 mb-1.5': recommended && arret.nomDecoupe?.ville && arret.nomDecoupe?.station,
+					'-mt-1': recommended && !(arret.nomDecoupe?.ville && arret.nomDecoupe?.station)
+				}}
+			>
+				<StopName {arret} />
+			</div>
+			{#if recommended}
+				<p class="text-xs text-yellow-700 dark:text-yellow-400">
+					Voir les détails de tous les quais en simultané
+				</p>
+			{/if}
+		</div>
 		{#if recommended}
 			<span class="text-sm text-yellow-700 dark:text-yellow-400">Recommandé</span>
 		{/if}
