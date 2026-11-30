@@ -81,9 +81,34 @@
 
 	let largeFontSize = $derived(groups.length < 4);
 	let drawerOpen = $state(false);
-	let numVehicule = $state('');
-	let tempsAttente = $state<TempsAttente | null>(null);
+	let selectedPassage = $state.raw<TempsAttente | null>(null);
+	let selectionUnavailable = $state(false);
+	let tempsAttente = $derived.by(() => {
+		const selected = selectedPassage;
+		if (!selected) return null;
+		const passages = groups.flatMap((group) => group.temps);
+		if (passages.includes(selected)) return selected;
+		if (!selected.numVehicule?.trim()) return null;
+
+		const matches = passages.filter(
+			(passage) =>
+				passage.numVehicule === selected.numVehicule &&
+				passage.idArret === selected.idArret &&
+				passage.idLigne === selected.idLigne &&
+				passage.sensAller === selected.sensAller
+		);
+		return matches.length === 1 ? matches[0] : null;
+	});
+	let numVehicule = $derived(tempsAttente?.numVehicule ?? '');
 	let pageWidth = $state(1300);
+
+	$effect(() => {
+		if (drawerOpen && selectedPassage && !tempsAttente) {
+			drawerOpen = false;
+			selectedPassage = null;
+			selectionUnavailable = true;
+		}
+	});
 
 	function toggleFontSize() {
 		largeFontSize = !largeFontSize;
@@ -91,14 +116,13 @@
 
 	function onPassageClick(temps: TempsAttente) {
 		drawerOpen = true;
-		numVehicule = temps.numVehicule;
-		tempsAttente = temps;
+		selectedPassage = temps;
+		selectionUnavailable = false;
 	}
 
 	function closeDetails() {
 		drawerOpen = false;
-		numVehicule = '';
-		tempsAttente = null;
+		selectedPassage = null;
 	}
 </script>
 
@@ -134,9 +158,20 @@
 			<RefreshDropdown bind:interval={refreshInterval} />
 		</nav>
 
+		{#if selectionUnavailable}
+			<p role="status" class="mb-4 text-sm text-muted-foreground">
+				Le passage sélectionné n'est plus disponible ou ne peut plus être identifié.
+			</p>
+		{/if}
+
 		<ul class="grid gap-1">
 			{#each groups as group (group.key)}
-				<WaitingTimeCard {group} {largeFontSize} {onPassageClick} />
+				<WaitingTimeCard
+					{group}
+					{largeFontSize}
+					{onPassageClick}
+					selected={drawerOpen && tempsAttente !== null && group.temps.includes(tempsAttente)}
+				/>
 			{:else}
 				<img
 					src="/assets/ginko/vehicule/empty-tram.svg"

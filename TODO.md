@@ -104,7 +104,6 @@
       - Une fois la page chargée, faire appel au localStorage pour vérifier si le timestamp est encore valide et mettre à jour la liste des stations si nécessaire
   - Details d'une station
     - 🟩 FEATURE: Vélocité (disponibilité des vélos et places)
-    - 🟩 FEATURE: Actualisation en temps réel (tous les 15s)
     - 🟩 FEATURE: Synthèse vocale
     - 🟦 IMPROVEMENT: Adapter l'image "ghost-vehicule" (du message "Aucun passage prévu prochainement") selon le type de station affichée (tram ou bus fantome)
     - 🟩 FEATURE: Regrouper par type de lignes (tram, lianes, urbaines, complementaires, etc.)
