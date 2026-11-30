@@ -85,7 +85,8 @@
 			},
 			{
 				title: 'Lignes périurbaines',
-				items: getItemsByTypologie(50)
+				items: getItemsByTypologie(50),
+				size: 'md'
 			},
 			{
 				title: 'Lignes scolaires',

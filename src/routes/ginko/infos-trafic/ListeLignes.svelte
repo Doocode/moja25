@@ -29,6 +29,7 @@
 					periurbain: false
 				}}
 				class={cn(
+					'tabular-nums dark:shadow-none!',
 					size === 'lg' && 'rounded-lg px-5 py-3 text-5xl',
 					size === 'md' && 'min-w-13 rounded-md px-3 text-3xl'
 				)}

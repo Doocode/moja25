@@ -20,7 +20,7 @@
 					href={resolve('/ginko/lignes/[idLigne]', { idLigne: ligne.id })}
 					title={ligne.libellePublic}
 				>
-					<BadgeLigne {ligne} />
+					<BadgeLigne {ligne} class="tabular-nums dark:shadow-none!" />
 				</a>
 			</li>
 		{/each}
