@@ -1,6 +1,7 @@
 <script lang="ts">
 	import ViewMode from './ViewMode.svelte';
 	import { getTypologie } from './typologies';
+	import Navigation from './Navigation.svelte';
 	import GroupLignes from './GroupLignes.svelte';
 	import SearchBar from '#lib/ui/SearchBar.svelte';
 	import { normalize } from '#core/helper/strings.ts';
@@ -37,7 +38,11 @@
 				),
 				(l) => l.typologie
 			)
-		)
+		).map(([typologie, items]) => ({
+			id: `groupe-lignes-${typologie}`,
+			...getTypologie(Number(typologie)),
+			items: items ?? []
+		}))
 	);
 </script>
 
@@ -45,28 +50,31 @@
 	<title>Ligne de bus et de tram</title>
 </svelte:head>
 
-<main class="container m-auto p-4 transition-all duration-500" class:max-w-lg={viewmode === 'list'}>
-	<header
-		class="mb-4 grid flex-col gap-1 sm:flex sm:flex-row sm:items-center sm:justify-between"
-		class:grid!={viewmode === 'list'}
-	>
-		<h1 class="text-2xl font-bold">Lignes</h1>
+<main class="container m-auto p-4">
+	<header class="mb-4 grid flex-col gap-1 sm:flex sm:flex-row sm:items-center sm:justify-between">
+		<h1 class="text-2xl leading-none font-black text-balance">
+			Lignes <span class="font-light text-sky-700 dark:text-sky-300">du réseau</span>
+		</h1>
+
 		<div class="flex items-center justify-end gap-1">
-			<SearchBar bind:value={queryInput} />
 			<ViewMode bind:viewmode />
 		</div>
 	</header>
 
-	<div class="grid gap-8">
-		{#each groups as [typologie, items] (typologie)}
-			<GroupLignes
-				icon={getTypologie(Number(typologie)).icon}
-				label={getTypologie(Number(typologie)).label}
-				items={items ?? []}
-				{viewmode}
-			/>
-		{:else}
-			<p class="text-center text-muted-foreground">Aucune ligne ne correspond à la recherche.</p>
-		{/each}
+	<div class="grid items-start gap-8 md:grid-cols-[18rem_minmax(0,1fr)]">
+		<div class="sticky top-4 grid gap-4">
+			<SearchBar bind:value={queryInput} />
+			<Navigation {groups} />
+		</div>
+		<div
+			class="grid min-w-0 gap-8 {groups.length === 0 ? 'md:col-span-2' : ''}"
+			class:max-w-lg={viewmode === 'list'}
+		>
+			{#each groups as { id, icon, label, items } (id)}
+				<GroupLignes {id} {icon} {label} {items} {viewmode} />
+			{:else}
+				<p class="text-center text-muted-foreground">Aucune ligne ne correspond à la recherche.</p>
+			{/each}
+		</div>
 	</div>
 </main>

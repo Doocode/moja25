@@ -5,16 +5,17 @@
 	import GridLignes from './GridLignes.svelte';
 
 	interface Props {
+		id: string;
 		icon?: Component;
 		label: string;
 		items: Ligne[];
 		viewmode?: 'list' | 'grid';
 	}
 
-	let { icon, label, items, viewmode = 'list' }: Props = $props();
+	let { id, icon, label, items, viewmode = 'list' }: Props = $props();
 </script>
 
-<section>
+<section {id} class="scroll-mt-4">
 	<header class="flex items-center gap-2">
 		{#if icon}
 			{@const Icon = icon}
