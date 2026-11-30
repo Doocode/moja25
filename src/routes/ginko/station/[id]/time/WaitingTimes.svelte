@@ -75,19 +75,23 @@
 		};
 	});
 
-	let groups = $derived(
-		groupWaitingTimes(refreshedTemps?.source === temps ? refreshedTemps.times : temps)
-	);
+	let passages = $derived(refreshedTemps?.source === temps ? refreshedTemps.times : temps);
+	let groups = $derived(groupWaitingTimes(passages));
 
 	let largeFontSize = $derived(groups.length < 4);
 	let drawerOpen = $state(false);
-	let selectedPassage = $state.raw<TempsAttente | null>(null);
+	let selection = $state.raw<{
+		passage: TempsAttente;
+		idArret: string;
+		nom: string | undefined;
+	} | null>(null);
 	let selectionUnavailable = $state(false);
 	let tempsAttente = $derived.by(() => {
-		const selected = selectedPassage;
-		if (!selected) return null;
-		const passages = groups.flatMap((group) => group.temps);
+		const current = selection;
+		if (!current || current.idArret !== idArret || current.nom !== nom) return null;
+		const selected = current.passage;
 		if (passages.includes(selected)) return selected;
+
 		if (!selected.numVehicule?.trim()) return null;
 
 		const matches = passages.filter(
@@ -95,18 +99,30 @@
 				passage.numVehicule === selected.numVehicule &&
 				passage.idArret === selected.idArret &&
 				passage.idLigne === selected.idLigne &&
-				passage.sensAller === selected.sensAller
+				passage.sensAller === selected.sensAller &&
+				passage.destination === selected.destination
 		);
-		return matches.length === 1 ? matches[0] : null;
+		if (matches.length > 1) return null;
+		if (matches.length === 1) return matches[0];
+
+		return (
+			passages.find(
+				(passage) =>
+					passage.idLigne === selected.idLigne && passage.sensAller === selected.sensAller
+			) ?? null
+		);
 	});
 	let numVehicule = $derived(tempsAttente?.numVehicule ?? '');
 	let pageWidth = $state(1300);
 
 	$effect(() => {
-		if (drawerOpen && selectedPassage && !tempsAttente) {
+		if (!drawerOpen || !selection) return;
+		if (!tempsAttente) {
 			drawerOpen = false;
-			selectedPassage = null;
+			selection = null;
 			selectionUnavailable = true;
+		} else if (tempsAttente !== selection.passage) {
+			selection = { ...selection, passage: tempsAttente };
 		}
 	});
 
@@ -116,13 +132,13 @@
 
 	function onPassageClick(temps: TempsAttente) {
 		drawerOpen = true;
-		selectedPassage = temps;
+		selection = { passage: temps, idArret, nom };
 		selectionUnavailable = false;
 	}
 
 	function closeDetails() {
 		drawerOpen = false;
-		selectedPassage = null;
+		selection = null;
 	}
 </script>
 
