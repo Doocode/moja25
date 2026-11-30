@@ -50,7 +50,7 @@
 	<title>Ligne de bus et de tram</title>
 </svelte:head>
 
-<main class="container m-auto p-4">
+<main class="container m-auto p-4 pb-22">
 	<header class="mb-4 grid flex-col gap-1 sm:flex sm:flex-row sm:items-center sm:justify-between">
 		<h1 class="text-2xl leading-none font-black text-balance">
 			Lignes <span class="font-light text-sky-700 dark:text-sky-300">du réseau</span>
@@ -62,7 +62,7 @@
 	</header>
 
 	<div class="grid items-start gap-8 md:grid-cols-[18rem_minmax(0,1fr)]">
-		<div class="sticky top-4 grid gap-4">
+		<div class="top-4 grid gap-4 md:sticky">
 			<SearchBar bind:value={queryInput} />
 			<Navigation {groups} />
 		</div>

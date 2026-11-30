@@ -73,15 +73,11 @@
         - Pour les marqueurs des bornes/velos disponibles : couleur bleu ou vert foncé si le nb est au maximum (=capacité)
 - Bus & tram
   - Lignes
-    - 🟩 FEATURE: Ajouter un volet de navigation et l'afficher en priorité sur mobile
     - 🟦 IMPROVEMENT: Redessiner la vignette des lignes
       - Citadelle
       - Plan B
       - Proxi
       - Ginko Clinique/Hopital/Piscine/Plage Osselle
-    - 🟩 FEATURE: Ajouter un volet lateral pour y déplacer la recherche, la navigation et les filtres
-      - 🟩 FEATURE: Ajouter la navigation par type de ligne (bus, tram, etc.)
-      - 🟩 FEATURE: Ajouter la possibilité de filtrer par type de ligne
     - 🟦 IMPROVEMENT: Ajouter un texte de description (+image) pour chaque section
     - 🟩 FEATURE: Details lignes : afficher la liste des infos trafic de la ligne
     - 🟦 IMPROVEMENT: Details lignes : redesign du header + ajout d'un bouton retour
@@ -91,7 +87,9 @@
     - 🟩 FEATURE: Trajets des lignes
   - Info trafic
     - 🟩 FEATURE: Ajouter une barre de recherche pour rechercher des lignes ou des stations (oui station aussi)
-    - 🟩 FEATURE: Ajouter un volet de navigation et l'afficher en priorité sur mobile
+    - 🟩 FEATURE: Ajouter un volet lateral pour y placer la recherche, la navigation et les filtres
+      - 🟩 FEATURE: Ajouter la navigation par type de ligne (bus, tram, etc.)
+      - 🟩 FEATURE: Ajouter la possibilité de filtrer par type de ligne
   - Recherche
     - 🟦 IMPROVEMENT: Ajout d'un image de fond
     - 🟦 IMPROVEMENT: Center la barre de recherche (like Google homepage)

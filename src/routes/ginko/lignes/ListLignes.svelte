@@ -18,7 +18,7 @@
 				class="group flex items-center gap-3 rounded-lg py-1.5 transition-[padding] hover:bg-secondary hover:px-1.5"
 				data-sveltekit-preload-data="tap"
 			>
-				<BadgeLigne {ligne} />
+				<BadgeLigne {ligne} class="dark:shadow-none!" />
 				<span class="group-hover:underline">{ligne.libellePublic}</span>
 			</a>
 		</li>
