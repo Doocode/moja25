@@ -7,7 +7,7 @@ export function filterStations(stations: FormattedStation[], query: string): For
 		.split(/\s+/) // Split on spaces to get individual search terms instead of one long string
 		.filter(Boolean); // Remove empty strings
 
-	if (terms.length === 0) return []; // No search terms, return empty array
+	if (terms.length === 0) return stations; // No search terms, return all stations
 
 	return stations.filter((station) => {
 		const normalizedName = normalize(station.name);

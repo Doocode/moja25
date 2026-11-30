@@ -55,16 +55,16 @@
         - 🟩 FEATURE: Choix de la saturation (css filter saturate 0% to 100%)
         - 🟩 FEATURE: Choix de l'echelle de gris (css filter grayscale 0% to 100%)
         - 🟩 FEATURE: Lister quelques presets (couleurs intenses, sépia, monochrome)
-  - 🟩 FEATURE: Marqueurs pour faire apparaitre :
-    - 🟩 FEATURE: Parking vélos
-    - 🟩 FEATURE: Stations de réparation et services pour cyclistes
-  - 🟩 FEATURE: Tracé des pistes et itinéraires cyclables + zone restreinte/réglementée
-  - 🟩 FEATURE: Calculateur d'itinéraire (à pied, vélo mécanique, vélo électrique, etc.)
-    - Popup station
-      - 🟦 IMPROVEMENT: Redesign recap stats
-      - 🟩 FEATURE: Afficher un message d'alerte (fermé, hors ligne, plein, vide etc.)
-      - 🟩 FEATURE: Action "Ouvrir dans un nouvel onglet"
-      - 🟩 FEATURE: Action "Démarrer l'itinéraire jusqu'à la station"
+    - 🟩 FEATURE: Marqueurs pour faire apparaitre :
+      - 🟩 FEATURE: Parking vélos
+      - 🟩 FEATURE: Stations de réparation et services pour cyclistes
+    - 🟩 FEATURE: Tracé des pistes et itinéraires cyclables + zone restreinte/réglementée
+    - 🟩 FEATURE: Calculateur d'itinéraire (à pied, vélo mécanique, vélo électrique, etc.)
+      - Popup station
+        - 🟦 IMPROVEMENT: Redesign recap stats
+        - 🟩 FEATURE: Afficher un message d'alerte (fermé, hors ligne, plein, vide etc.)
+        - 🟩 FEATURE: Action "Ouvrir dans un nouvel onglet"
+        - 🟩 FEATURE: Action "Démarrer l'itinéraire jusqu'à la station"
     - Calque Capacité/Numéro :
       - 🟦 IMPROVEMENT: Changer la couleur des marqueurs pour un niveau de couleur
     - Calque des décomptes (nb vélos, nb places, etc.)
@@ -73,6 +73,7 @@
         - Pour les marqueurs des bornes/velos disponibles : couleur bleu ou vert foncé si le nb est au maximum (=capacité)
 - Bus & tram
   - Lignes
+    - 🟩 FEATURE: Ajouter un volet de navigation et l'afficher en priorité sur mobile
     - 🟦 IMPROVEMENT: Redessiner la vignette des lignes
       - Citadelle
       - Plan B
@@ -93,8 +94,11 @@
     - 🟩 FEATURE: Ajouter un volet de navigation et l'afficher en priorité sur mobile
   - Recherche
     - 🟦 IMPROVEMENT: Ajout d'un image de fond
-    - 🟦 IMPROVEMENT: Center la barre de recherche
+    - 🟦 IMPROVEMENT: Center la barre de recherche (like Google homepage)
     - 🟩 FEATURE: Rappeler l'historique de saisie et/ou visite des stations
+    - 🟦 IMPROVEMENT: Pour les stations doublons et groupées
+      - Afficher la mention "Détails pour tous les quais (aller/retour)" pour la station principale
+      - Et pour les autres stations, remplacer le nom par "Arret de bus" ou "Station de tram" selon le type de station
     - 🟦 IMPROVEMENT: Stocker la liste des stations dans le localStorage
     - 🟦 IMPROVEMENT: LocalStorage - ajout d'un timestamp pour raffraichir les données 1x par jour
     - 🟦 IMPROVEMENT: Utiliser les données du localStorage en priorité :
@@ -128,9 +132,21 @@
       - 🟩 FEATURE: Langue
       - 🟩 FEATURE: Thème
       - 🟩 FEATURE: BottomNavBar: Masquer les libellés
+    - Carte
+      - 🟩 FEATURE: Autoriser l'utilisation de la localisation de l'utilisateur sur la carte
+      - 🟩 FEATURE: Niveau de zoom par défaut
+      - 🟩 FEATURE: Apparence de la carte (réglages slider de luminosité, contraste, hue-rotate, etc.)
+      - Vélocité
+        - 🟩 FEATURE: Comportement au survol des stations (afficher uniquement le nom de la station ou montrer aussi un récap simple)
+        - 🟩 FEATURE: Comportement au clic des stations (afficher un récap simple ou ouvrir directement la station)
+        - 🟩 FEATURE: Actualiser les données en temps réel sur la carte
+        - 🟩 FEATURE: Afficher les trajets des lignes de bus/tram sur la carte
+        - 🟩 FEATURE: Afficher les itinéraires/pistes cyclables sur la carte
+        - 🟩 FEATURE: Mettre en évidence les stations hors lignes ou fermée
     - Données
       - 🟩 FEATURE: Exporter les données
       - 🟩 FEATURE: Importer les données
       - 🟩 FEATURE: Supprimer les données
 - 🟩 FEATURE: Intégrations pour le mode cycliste
 - 🟩 FEATURE: Intégration Parking relais, parking vélos, SNCF, Mobigo, Citiz, Flixbus/Blablacar/Uber
+- 🟩 FEATURE: PWA ? verifier si c'est possible vu que l'appli est server side rendered

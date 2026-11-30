@@ -272,6 +272,10 @@
 				/*filter: invert(1) hue-rotate(180deg) brightness(1.25);*/ /* TODO: add brightness control (advanced controls)*/
 				filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
 			}
+			.leaflet-control-attribution,
+			.leaflet-control-attribution svg {
+				filter: invert(1) hue-rotate(180deg) brightness(1.25);
+			}
 		}
 
 		.leaflet-popup-content-wrapper,
