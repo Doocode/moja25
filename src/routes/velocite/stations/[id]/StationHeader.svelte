@@ -6,11 +6,11 @@
 	import { Button } from '#shadcn/button/index.ts';
 	import { afterNavigate, goto } from '$app/navigation';
 	import AnimatedGridBg from '#lib/ui/AnimatedGridBg.svelte';
-	import { RefreshDropdown } from '../../shared/ui/tool-bar';
+	import RefreshDropdown from '#lib/ui/RefreshDropdown.svelte';
 	import KeepScreenAwake from '#lib/ui/KeepScreenAwake.svelte';
 	import type { FormattedStation } from '#core/dto/jcdecaux/index.ts';
+	import { defaultRefreshInterval, refreshIntervals } from '#core/refreshSettings.ts';
 	import { LocalStorageHelper, LocalStorageKey } from '#core/helper/local_storage/index.ts';
-	import { defaultRefreshInterval, refreshIntervals } from '../../shared/core/settings';
 
 	interface Props {
 		station: FormattedStation;

@@ -2,21 +2,82 @@
 	import { Button } from '#shadcn/button/index.ts';
 	import { AArrowUp, X } from '@lucide/svelte';
 	import { groupWaitingTimes } from './waitingTimes';
-	import type { TempsAttente } from '#core/dto/ginko/index.ts';
+	import type { TempsAttente, TempsLieu } from '#core/dto/ginko/index.ts';
 	import WaitingTimeCard from './WaitingTimeCard.svelte';
 	import KeepScreenAwake from '#lib/ui/KeepScreenAwake.svelte';
-	import { LocalStorageKey } from '#core/helper/local_storage/index.ts';
+	import { LocalStorageHelper, LocalStorageKey } from '#core/helper/local_storage/index.ts';
 	import VehiculeGetter from '../vehicule/VehiculeGetter.svelte';
 	import DetailsVehiculeDrawer from '../DetailsVehiculeDrawer.svelte';
 	import DetailsArrival from './DetailsArrival.svelte';
+	import RefreshDropdown from '#lib/ui/RefreshDropdown.svelte';
+	import { defaultRefreshInterval, refreshIntervals } from '#core/refreshSettings.ts';
+	import { onMount } from 'svelte';
 
 	interface Props {
 		temps: TempsAttente[];
+		idArret: string;
+		nom?: string;
 	}
 
-	let { temps }: Props = $props();
+	let { temps, idArret, nom }: Props = $props();
+	let refreshedTemps = $state.raw<{ source: TempsAttente[]; times: TempsAttente[] } | null>(null);
+	let refreshInterval = $state(defaultRefreshInterval);
+	let initialized = $state(false);
 
-	let groups = $derived(groupWaitingTimes(temps));
+	onMount(() => {
+		const storedInterval = Number(
+			LocalStorageHelper.getValue(
+				LocalStorageKey.GINKO_REFRESH_INTERVAL,
+				String(defaultRefreshInterval)
+			)
+		);
+		if (refreshIntervals.includes(storedInterval)) refreshInterval = storedInterval;
+		initialized = true;
+	});
+
+	$effect(() => {
+		if (!initialized) return;
+		LocalStorageHelper.setValue(LocalStorageKey.GINKO_REFRESH_INTERVAL, String(refreshInterval));
+	});
+
+	$effect(() => {
+		if (!initialized || refreshInterval === 0) return;
+
+		const sourceTemps = temps;
+		const params = new URLSearchParams(nom ? { nom } : { idArret });
+		const controller = new AbortController();
+		let pending = false;
+		const timer = setInterval(async () => {
+			if (pending) return;
+			pending = true;
+			try {
+				const response = await fetch(`/api/ginko/tempsLieu?${params}`, {
+					signal: controller.signal,
+					cache: 'no-store'
+				});
+				if (!response.ok) throw new Error(`HTTP ${response.status}`);
+				const result: TempsLieu | null = await response.json();
+				if (result !== null && !Array.isArray(result.listeTemps)) {
+					throw new Error('Invalid waiting times response');
+				}
+				if (!controller.signal.aborted) {
+					refreshedTemps = { source: sourceTemps, times: result?.listeTemps ?? [] };
+				}
+			} catch (error) {
+				if (!controller.signal.aborted) console.error('Failed to refresh waiting times', error);
+			} finally {
+				pending = false;
+			}
+		}, refreshInterval);
+		return () => {
+			clearInterval(timer);
+			controller.abort();
+		};
+	});
+
+	let groups = $derived(
+		groupWaitingTimes(refreshedTemps?.source === temps ? refreshedTemps.times : temps)
+	);
 
 	let largeFontSize = $derived(groups.length < 4);
 	let drawerOpen = $state(false);
@@ -69,6 +130,8 @@
 					<AArrowUp class="size-5" />
 				</Button>
 			{/if}
+
+			<RefreshDropdown bind:interval={refreshInterval} />
 		</nav>
 
 		<ul class="grid gap-1">

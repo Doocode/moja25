@@ -7,7 +7,6 @@ import SortForm from './SortForm.svelte';
 export { GridSortField, ListSortField, SortDrawer, SortSection, SortForm };
 
 // Actions
-import RefreshDropdown from './RefreshDropdown.svelte';
 import LocateButton from './LocateButton.svelte';
 import SortButtonGroup from './SortButtonGroup.svelte';
-export { RefreshDropdown, LocateButton, SortButtonGroup };
+export { LocateButton, SortButtonGroup };

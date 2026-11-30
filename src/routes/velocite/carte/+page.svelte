@@ -9,8 +9,9 @@
 	import type { FormattedStation } from '#core/dto/jcdecaux/index.ts';
 	import { VelociteSortField } from '#core/enum/VelociteSortField.ts';
 	import type { LayerGroup, Map as LeafletMap, Marker } from 'leaflet';
-	import { LocateButton, RefreshDropdown } from '../shared/ui/tool-bar';
-	import { defaultRefreshInterval, refreshIntervals } from '../shared/core/settings';
+	import { LocateButton } from '../shared/ui/tool-bar';
+	import RefreshDropdown from '#lib/ui/RefreshDropdown.svelte';
+	import { defaultRefreshInterval, refreshIntervals } from '#core/refreshSettings.ts';
 	import { LocalStorageHelper, LocalStorageKey } from '#core/helper/local_storage/index.ts';
 
 	import { blinkStationMarkers, createUserLocationIcon, renderStationMarkers } from './markers';

@@ -88,7 +88,7 @@
 						<span class:text-red-500={!isNever}>
 							<Ban class="size-7" />
 						</span>
-					{:else}
+					{:else if 'number' in option}
 						<span class="text-2xl leading-none font-bold">{option.number}</span>
 						<span class="mt-0.5 text-xs">{option.unit}</span>
 					{/if}

@@ -12,8 +12,9 @@
 	import { sortStations } from '#core/helper/velocite/sort.ts';
 	import { VelociteSortField } from '#core/enum/VelociteSortField.ts';
 	import { filterStations } from '#core/helper/velocite/filter.ts';
-	import { SortButtonGroup, RefreshDropdown, SortForm } from '../shared/ui/tool-bar';
-	import { defaultRefreshInterval, refreshIntervals } from '../shared/core/settings';
+	import { SortButtonGroup, SortForm } from '../shared/ui/tool-bar';
+	import RefreshDropdown from '#lib/ui/RefreshDropdown.svelte';
+	import { defaultRefreshInterval, refreshIntervals } from '#core/refreshSettings.ts';
 	import { LocalStorageHelper, LocalStorageKey } from '#core/helper/local_storage/index.ts';
 
 	interface Props {

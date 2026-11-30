@@ -10,6 +10,8 @@
 			arret: Arret;
 			arretsProches: Arret[];
 			tempsLieu: TempsLieu | null;
+			idArret: string;
+			nom: string | undefined;
 		};
 	}
 
@@ -25,7 +27,11 @@
 
 	<div class="container mx-auto gap-0 px-4 pb-22">
 		<Tabs.Content value="times" class="grid">
-			<WaitingTimes temps={data.tempsLieu?.listeTemps ?? []} />
+			<WaitingTimes
+				idArret={data.idArret}
+				nom={data.nom}
+				temps={data.tempsLieu?.listeTemps ?? []}
+			/>
 		</Tabs.Content>
 		<Tabs.Content value="nearby">
 			<NearbyStops arrets={data.arretsProches} />

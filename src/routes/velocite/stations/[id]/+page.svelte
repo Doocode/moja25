@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { defaultRefreshInterval, refreshIntervals } from '../../shared/core/settings';
+	import { defaultRefreshInterval, refreshIntervals } from '#core/refreshSettings.ts';
 	import { LocalStorageHelper, LocalStorageKey } from '#core/helper/local_storage/index.ts';
 	import StationAvailabilities from './StationAvailabilities.svelte';
 	import type { FormattedStation } from '#core/dto/jcdecaux/index.ts';
@@ -20,7 +20,6 @@
 	let { data }: Props = $props();
 	const station = $derived(data.station);
 	let refreshInterval = $state(defaultRefreshInterval);
-	$inspect(station);
 
 	onMount(() => {
 		const storedInterval = Number(

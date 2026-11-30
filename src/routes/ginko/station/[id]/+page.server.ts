@@ -40,6 +40,8 @@ export const load: PageServerLoad = async ({ params, url }) => {
 	return {
 		arret,
 		arretsProches,
+		idArret: id,
+		nom,
 		tempsLieu: (tempsLieu ?? null) as TempsLieu | null
 	};
 };
