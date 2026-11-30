@@ -43,7 +43,7 @@
 					<div class="text-lg font-bold">{@html message.titre}</div>
 					<div class="flex flex-wrap gap-1">
 						{#each getLignes(message) as ligne (ligne.id)}
-							<BadgeLigne {ligne} class="tabular-nums dark:shadow-none!" />
+							<BadgeLigne {ligne} />
 						{/each}
 					</div>
 				</div>

@@ -22,7 +22,7 @@
 				<BadgeLigne
 					{ligne}
 					class={cn(
-						'min-w-24 rounded-xl p-4 dark:shadow-none!',
+						'min-w-24 rounded-xl p-4',
 						ligne.numLignePublic.length < 4 ? 'text-5xl' : '',
 						ligne.numLignePublic.length == 4 ? 'h-20 text-3xl' : ''
 					)}
