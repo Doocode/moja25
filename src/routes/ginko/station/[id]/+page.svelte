@@ -34,7 +34,7 @@
 			/>
 		</Tabs.Content>
 		<Tabs.Content value="nearby">
-			<NearbyStops arrets={data.arretsProches} />
+			<NearbyStops current={data.arret} arrets={data.arretsProches} />
 		</Tabs.Content>
 	</div>
 </Tabs.Root>
