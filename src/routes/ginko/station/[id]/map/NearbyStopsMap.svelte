@@ -1,17 +1,20 @@
 <script lang="ts">
 	import './stop-markers.css';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import BaseMap, { type Leaflet, type MapReadyEvent } from '#lib/ui/map/BaseMap.svelte';
-	import type { Arret } from '#core/dto/ginko/index.ts';
+	import type { Arret, FormattedArret } from '#core/dto/ginko/index.ts';
 	import type { LayerGroup, Map as LeafletMap } from 'leaflet';
-	import { buildStopPopup, createCurrentStopIcon, createStopIcon, toLatLng } from './stop-markers';
+	import { createCurrentStopIcon, createStopIcon, toLatLng } from './stop-markers';
 
 	interface Props {
 		current: Arret;
-		nearby: Arret[];
+		nearby: FormattedArret[];
+		onchildren: (arret: FormattedArret) => void;
 		class?: string;
 	}
 
-	let { current, nearby, class: className = '' }: Props = $props();
+	let { current, nearby, onchildren, class: className = '' }: Props = $props();
 
 	let ready = $state<(MapReadyEvent & { layer: LayerGroup }) | null>(null);
 
@@ -24,21 +27,35 @@
 
 		for (const arret of nearby) {
 			if (arret.id === current.id) continue;
+			const isParent = (arret.children?.length ?? 0) > 0;
+			const tooltip = document.createElement('span');
+			tooltip.textContent = arret.nom;
 			leaflet
-				.marker(toLatLng(arret), { icon: createStopIcon(leaflet, arret), keyboard: false })
-				.bindTooltip(arret.nom, { direction: 'top', offset: [0, -14] })
-				.bindPopup(buildStopPopup(arret, false), { closeButton: true })
+				.marker(toLatLng(arret), {
+					icon: createStopIcon(leaflet, arret),
+					title: isParent ? `Afficher les quais de ${arret.nom}` : arret.nom
+				})
+				.bindTooltip(tooltip, { direction: 'top', offset: [0, -14] })
+				.on('click', () => {
+					if (isParent) {
+						onchildren(arret);
+					} else {
+						void goto(resolve('/ginko/station/[id]', { id: arret.id }));
+					}
+				})
 				.addTo(layer);
 		}
 
+		const currentTooltip = document.createElement('span');
+		currentTooltip.textContent = current.nom;
 		leaflet
 			.marker(toLatLng(current), {
 				icon: createCurrentStopIcon(leaflet, current),
+				title: `Arrêt actuel : ${current.nom}`,
 				keyboard: false,
 				zIndexOffset: 1000
 			})
-			.bindTooltip(current.nom, { direction: 'top', offset: [0, -22] })
-			.bindPopup(buildStopPopup(current, true), { closeButton: true })
+			.bindTooltip(currentTooltip, { direction: 'top', offset: [0, -22] })
 			.addTo(layer);
 
 		fit(map);

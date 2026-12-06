@@ -38,6 +38,7 @@
 		<NearbyStopsMap
 			{current}
 			nearby={arrets}
+			onchildren={showChildren}
 			class="h-[45dvh] min-h-72 rounded-xl border lg:h-[calc(100dvh-14rem)]"
 		/>
 	</section>
