@@ -2,7 +2,7 @@
 	import './popup.css';
 	import './markers.css';
 	import { onMount } from 'svelte';
-	import 'leaflet/dist/leaflet.css';
+	import BaseMap, { type MapReadyEvent } from '#lib/ui/map/BaseMap.svelte';
 	import SortBar from './SortBar.svelte';
 	import { browser } from '$app/env';
 	import SortDrawer from './SortDrawer.svelte';
@@ -33,10 +33,6 @@
 	let isLocating = $state(false);
 	let hasLocation = $derived(userLocation !== null);
 
-	const BESANCON_CENTER: [number, number] = [47.2378, 6.024];
-	const DEFAULT_ZOOM = 14.5;
-
-	let mapElement = $state<HTMLDivElement | null>(null);
 	let map = $state<LeafletMap | null>(null);
 	let markersLayer = $state<LayerGroup | null>(null);
 	let leaflet = $state<typeof import('leaflet') | null>(null);
@@ -153,49 +149,22 @@
 					// Inactive ou non supporté
 				});
 		}
-
-		let destroyed = false;
-
-		// LEAFLET
-		// - Initialize the Leaflet map and markers layer
-		void (async () => {
-			if (!mapElement || destroyed) return;
-
-			leaflet = await import('leaflet');
-			if (destroyed || !mapElement) return;
-
-			map = leaflet.map(mapElement, {
-				center: BESANCON_CENTER,
-				zoom: DEFAULT_ZOOM,
-				zoomControl: true,
-				minZoom: 12,
-				maxZoom: 19
-			});
-
-			leaflet
-				.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-					attribution: '&copy; OpenStreetMap contributors'
-				})
-				.addTo(map);
-
-			markersLayer = leaflet.layerGroup().addTo(map);
-
-			map.on('zoomend', () => {
-				updateMarkers();
-			});
-
-			updateMarkers();
-		})();
-
-		return () => {
-			destroyed = true;
-			userMarker?.remove();
-			userMarker = null;
-			map?.remove();
-			map = null;
-			markersLayer = null;
-		};
 	});
+
+	function onMapReady({ leaflet: lf, map: m }: MapReadyEvent) {
+		leaflet = lf;
+		map = m;
+		markersLayer = lf.layerGroup().addTo(m);
+		m.on('zoomend', updateMarkers);
+		updateMarkers();
+	}
+
+	function onMapDestroy() {
+		userMarker?.remove();
+		userMarker = null;
+		map = null;
+		markersLayer = null;
+	}
 
 	$effect(() => {
 		if (!browser) return;
@@ -238,10 +207,11 @@
 <main
 	class="relative mx-auto flex min-h-[calc(100dvh-113px)] flex-col sm:min-h-[calc(100dvh-137px)]"
 >
-	<div
-		bind:this={mapElement}
-		class="z-0 h-[calc(100dvh-72px)] w-full overflow-hidden sm:h-[calc(100dvh-134px)] md:h-[calc(100dvh-137px)]"
-	></div>
+	<BaseMap
+		class="h-[calc(100dvh-72px)] sm:h-[calc(100dvh-134px)] md:h-[calc(100dvh-137px)]"
+		onready={onMapReady}
+		onbeforedestroy={onMapDestroy}
+	/>
 
 	<div
 		class="fixed top-17 right-2 z-20 flex flex-col gap-1 rounded-xl border bg-background/20 p-2 shadow-xl backdrop-blur sm:top-17 dark:bg-background/80"
@@ -255,86 +225,3 @@
 
 	<SortDrawer bind:selectedSort bind:open={drawerOpen} onSelectSort={selectSort} />
 </main>
-
-<style>
-	:global {
-		.leaflet-fade-anim .leaflet-popup {
-			--transition-duration: 0.05s;
-			-webkit-transition: opacity var(--transition-duration) linear;
-			-moz-transition: opacity var(--transition-duration) linear;
-			transition: opacity var(--transition-duration) linear;
-		}
-
-		:root.dark {
-			.leaflet-container {
-				background: #000;
-			}
-			.leaflet-layer {
-				/*filter: invert(1) hue-rotate(180deg) brightness(1.25);*/ /* TODO: add brightness control (advanced controls)*/
-				filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
-			}
-			.leaflet-control-attribution,
-			.leaflet-control-attribution svg {
-				filter: invert(1) hue-rotate(180deg) brightness(1.25);
-			}
-		}
-
-		.leaflet-popup-content-wrapper,
-		.leaflet-popup-tip,
-		.leaflet-tooltip:has(.velocite-popup) {
-			background: var(--background);
-			color: var(--text-foreground);
-		}
-		.leaflet-tooltip:has(.velocite-popup) .leaflet-tooltip-top::before {
-			border-top-color: var(--background);
-		}
-
-		.leaflet-tooltip {
-			border: none;
-		}
-
-		.leaflet-tooltip:has(.velocite-popup) {
-			border-radius: 1rem;
-			padding: 1rem 1.5rem;
-		}
-
-		.leaflet-tooltip:not(:has(.velocite-popup)) {
-			border-radius: 0.5rem;
-			padding-inline: 0.65rem;
-		}
-
-		.leaflet-pane {
-			font-family:
-				'Inter',
-				system-ui,
-				-apple-system,
-				BlinkMacSystemFont,
-				'Segoe UI',
-				Roboto,
-				Oxygen,
-				Ubuntu,
-				sans-serif;
-		}
-
-		.leaflet-popup-content-wrapper {
-			border-radius: 1rem;
-		}
-		.leaflet-container a.leaflet-popup-close-button {
-			color: var(--text-foreground);
-			width: 60px;
-			height: 55px;
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			font-size: 24px;
-			border-top-right-radius: 1rem;
-			border-bottom-left-radius: 1rem;
-			transition: all 0.15s;
-
-			&:hover {
-				color: var(--destructive);
-				font-size: 40px;
-			}
-		}
-	}
-</style>
