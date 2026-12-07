@@ -18,12 +18,12 @@
 	<div class="icon-tile m-auto rounded-xl border border-ring bg-muted/50 p-4">
 		{#if icon !== null}
 			{@const Icon = icon}
-			<Icon class="size-6 lg:size-10" />
+			<Icon class="size-6 lg:size-8" />
 		{/if}
 	</div>
-	<span class="w-18 overflow-hidden text-center text-xs text-ellipsis whitespace-nowrap"
-		>{name}</span
-	>
+	<span class="w-18 overflow-hidden text-center text-xs text-ellipsis whitespace-nowrap">
+		{name}
+	</span>
 </Tabs.Trigger>
 
 <style>

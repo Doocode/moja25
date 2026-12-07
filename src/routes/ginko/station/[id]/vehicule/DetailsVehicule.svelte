@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { VehiculeDR } from '#core/dto/ginko/index.ts';
+	import { type VehiculeDR } from '#core/dto/ginko/index.ts';
+	import { getEnergieLabel, isTypeTramway } from '#core/helper/ginko/vehicule.ts';
 	import {
 		Accessibility,
 		BusFront,
@@ -31,21 +32,9 @@
 
 	const energie = $derived(vehicule.energie);
 	const accessibilite = $derived(vehicule.accessiblite);
-	const isTramway = $derived(
-		['Tramway 22 mètres', 'Tramway 33 mètres'].includes(vehicule.typeVehicule)
-	);
+	const isTramway = $derived(isTypeTramway(vehicule.typeVehicule));
 	const nomRame = $derived(nomRamesTramway.find((rame) => String(rame.num) === vehicule.num));
-	const nomEnergie = $derived(
-		energie === 1
-			? 'Gazole'
-			: energie === 2
-				? 'Gaz naturel'
-				: energie === 3
-					? 'Hybride électrique et gaz'
-					: energie === 4
-						? 'Électrique'
-						: 'Information indisponible'
-	);
+	const nomEnergie = $derived(getEnergieLabel(energie));
 </script>
 
 <div class="grid min-w-0">

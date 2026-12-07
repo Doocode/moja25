@@ -1,5 +1,6 @@
 <script lang="ts">
-	import type { VehiculeDR } from '#core/dto/ginko/index.ts';
+	import { type VehiculeDR, TypeVehicule } from '#core/dto/ginko/index.ts';
+	import { isTypeTramway } from '#core/helper/ginko/vehicule.ts';
 	import {
 		BusArticule,
 		BusStandard,
@@ -15,7 +16,7 @@
 
 	let { vehicule, extendedIllustration = false }: Props = $props();
 
-	const isTram = $derived(vehicule.typeVehicule.startsWith('Tramway'));
+	const isTram = $derived(isTypeTramway(vehicule.typeVehicule));
 </script>
 
 {#if isTram}
@@ -28,18 +29,18 @@
 				!extendedIllustration
 		}}
 	>
-		{#if vehicule.typeVehicule === 'Tramway 22 mètres'}
+		{#if vehicule.typeVehicule === TypeVehicule.Tramway22Metres}
 			<TramCafUrbos class="h-25 w-auto max-w-none shrink-0" />
-		{:else if vehicule.typeVehicule === 'Tramway 33 mètres'}
+		{:else if vehicule.typeVehicule === TypeVehicule.Tramway33Metres}
 			<TramAlstomCitadis class="h-25 w-auto max-w-none shrink-0" />
 		{/if}
 	</div>
 {/if}
 
-{#if vehicule.typeVehicule === 'Bus articulé'}
+{#if vehicule.typeVehicule === TypeVehicule.BusArticule}
 	<BusArticule class="m-auto mb-4 h-auto w-full max-w-100" />
-{:else if vehicule.typeVehicule === 'Bus standard'}
+{:else if vehicule.typeVehicule === TypeVehicule.BusStandard}
 	<BusStandard class="m-auto mb-4 h-auto w-full max-w-100" />
-{:else if vehicule.typeVehicule === 'Bus moyenne capacité'}
+{:else if vehicule.typeVehicule === TypeVehicule.BusMoyenneCapacite}
 	<BusMoyenneCapacite class="m-auto mb-4 h-auto w-full max-w-100" />
 {/if}
